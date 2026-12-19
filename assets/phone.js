@@ -8,10 +8,12 @@
   function $(s){return root.querySelector(s)}
   function tr(k){return D.t[lang][k]}
   var SVG={
+    wa:'<svg width="22" height="22" viewBox="0 0 24 24"><path class="f" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>',
     chat:'<svg width="22" height="22" viewBox="0 0 24 24"><path class="f" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7l-5 4V6a2 2 0 0 1 2-2z"/></svg>',
     play:'<svg width="64" height="64" viewBox="0 0 24 24"><path class="f" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>',
     pause:'<svg width="64" height="64" viewBox="0 0 24 24"><rect class="f" x="6" y="5" width="4" height="14" rx="1"/><rect class="f" x="14" y="5" width="4" height="14" rx="1"/></svg>',
     vdown:'<svg width="24" height="24" viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 9.5a4 4 0 0 1 0 5"/></svg>',
+    voff:'<svg width="24" height="24" viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
     vup:'<svg width="24" height="24" viewBox="0 0 24 24"><path class="f" d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a8 8 0 0 1 0 10"/></svg>',
     fb:'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2z"/><path d="M8 11l6.5-6.5 2 2L10 13H8z"/></svg>',
     moon:'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 5.4 5.4 0 0 1-9-9z"/></svg>',
@@ -40,9 +42,9 @@
    '<div class="ph-status"></div>'+
    '<div class="ph-bar"><button class="ib" id="bFb" aria-label="Feedback">'+SVG.fb+'</button><img src="assets/logo.png" alt="Deus é Amor"><div class="right"><button class="ib" id="bDark" aria-label="Modo escuro"></button><button class="ib" id="bMenu" aria-label="Menu">'+SVG.menu+'</button></div></div>'+
    '<div class="ph-body">'+
-     '<div class="pg radio on" id="pgRadio"><a class="wa" id="wa" href="'+WA+'" target="_blank" rel="noopener">'+SVG.chat+'<span id="tPrayer"></span></a>'+
+     '<div class="pg radio on" id="pgRadio"><a class="wa" id="wa" href="'+WA+'" target="_blank" rel="noopener">'+SVG.wa+'<span id="tPrayer"></span></a>'+
        '<button class="playb" id="play" aria-label="Play"></button><div class="ph-hint" id="hint"></div>'+
-       '<div class="volr">'+SVG.vdown+'<input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">'+SVG.vup+'</div>'+
+       '<div class="volr"><button class="mute" id="mute" aria-label="Mudo">'+SVG.vdown+'</button><input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">'+SVG.vup+'</div>'+
        '<hr class="ph-hr"><div class="ph-title" id="tTitle"></div></div>'+
      '<div class="pg addr" id="pgAddr"><h2 id="aTitle"></h2><div class="hint" id="aHint"></div>'+
        '<div class="sf">'+SVG.search+'<input id="q" maxlength="60" autocomplete="off"><span class="go">'+SVG.go+'</span></div><div id="res"></div></div>'+
@@ -91,7 +93,13 @@
   $('#bDark').onclick=function(){root.classList.toggle('dark');render()};
   $('#bFb').onclick=function(){$('#dlg').classList.add('on')}; $('#fClose').onclick=function(){$('#dlg').classList.remove('on')};
   $('#q').oninput=filter;
-  $('#vol').oninput=function(){if(audio)audio.volume=+this.value};
+  var lastVol=1;
+  function muteIcon(){var v=+$('#vol').value;$('#mute').innerHTML=v===0?SVG.voff:SVG.vdown;$('#mute').setAttribute('aria-label',v===0?'Ativar som':'Mudo')}
+  $('#vol').oninput=function(){if(audio)audio.volume=+this.value;if(+this.value>0)lastVol=+this.value;muteIcon()};
+  $('#mute').onclick=function(){var v=$('#vol');if(+v.value>0){lastVol=+v.value;v.value=0}else{v.value=lastVol||1}if(audio)audio.volume=+v.value;muteIcon()};
+  // ajusta a escala da tela ao tamanho real da moldura (evita a tela cortada)
+  function fit(){var sc=root.parentNode,k=sc.clientWidth/390;root.style.transform='scale('+k+')';root.style.height=(sc.clientHeight/k)+'px'}
+  fit(); if(window.ResizeObserver)new ResizeObserver(fit).observe(root.parentNode); else window.addEventListener('resize',fit);
   $('#play').onclick=function(){
     if(!audio){audio=new Audio();audio.preload='none';audio.volume=+$('#vol').value;
       audio.addEventListener('error',function(){playing=false;render()});}

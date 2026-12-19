@@ -2,7 +2,7 @@
 .stage{display:flex;justify-content:center}
 .phone{width:320px;height:668px;background:#0c0f1d;border-radius:44px;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2a3050;position:relative;flex:none}
 .notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:20px;background:#0c0f1d;border-radius:12px;z-index:30}
-.screen{width:298px;height:646px;border-radius:34px;overflow:hidden;position:relative;background:#fff}
+.screen{clip-path:inset(0 round 34px);contain:paint;width:298px;height:646px;border-radius:34px;overflow:hidden;position:relative;background:#fff}
 .app{--bg:#fff;--fg:#151A2E;--hint:rgba(21,26,46,.62);--line:#cac4d0;--soft:#e3e1ec;--play:#151A2E;--prim:#3F4A8F;
   width:390px;height:845px;transform:scale(.7641);transform-origin:0 0;position:absolute;left:0;top:0;display:flex;flex-direction:column;
   background:var(--bg);color:var(--fg);font-family:Roboto,"Segoe UI",system-ui,sans-serif;line-height:1.3;text-align:left}
@@ -50,8 +50,8 @@
 .ph-nav .sel{font-weight:700}
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.54);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:absolute;top:0;right:0;bottom:0;width:343px;background:var(--bg);color:var(--fg);z-index:21;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;border-radius:16px 0 0 16px}
-.drawer.on{transform:none}
+.drawer{visibility:hidden;position:absolute;top:0;right:0;bottom:0;width:343px;background:var(--bg);color:var(--fg);z-index:21;transform:translateX(105%);transition:transform .28s ease,visibility .28s;display:flex;flex-direction:column;border-radius:16px 0 0 16px}
+.drawer.on{transform:none;visibility:visible}
 .dh{background:#3F4A8F;padding:38px 8px 20px 16px;display:flex;flex-direction:column;align-items:flex-end;border-radius:16px 0 0 0}
 .dh .x{width:48px;height:48px;display:grid;place-items:center;color:#fff}
 .dh .row{display:flex;align-items:center;gap:10px;width:100%;padding-right:8px}
@@ -80,3 +80,5 @@
 .dbox .ob{display:inline-flex;align-items:center;gap:8px;background:#3F4A8F;color:#fff!important;height:40px;padding:0 20px;border-radius:20px;font-weight:500;font-size:14px}
 .dbox .cl{display:block;margin:12px auto 0;color:#3F4A8F;font-weight:500;font-size:14px;padding:8px 12px}
 .app.dark .dbox .cl{color:#b9c3ff}
+.volr .mute{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--fg)}
+.volr .mute:hover{background:rgba(127,127,127,.15)}
