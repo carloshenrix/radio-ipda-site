@@ -19,38 +19,6 @@ header nav a:hover{opacity:1}
 .btn.primary{background:#fff;color:var(--blue)}
 .btn.ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
 .soon{margin-top:14px;font-size:.9rem;opacity:.8}
-/* ===== moldura do celular: tamanho fixo, nunca estica no desktop ===== */
-.stage{display:flex;justify-content:center}
-.phone{width:300px;height:620px;background:#0c0f1d;border-radius:42px;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #2a3050;position:relative;flex:none}
-.screen{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column;position:relative;color:var(--dark)}
-.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:84px;height:20px;background:#0c0f1d;border-radius:12px;z-index:5}
-.appbar{background:var(--blue);height:78px;padding-top:22px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
-.appbar img{height:34px}
-.appbar .fb,.appbar .menu{position:absolute;top:34px;color:#fff;font-size:18px;opacity:.95}
-.appbar .fb{left:14px}.appbar .menu{right:14px;cursor:pointer;background:none;border:0}
-.view{flex:1;overflow:auto;display:none;flex-direction:column;align-items:center;padding:18px 16px;text-align:center}
-.view.on{display:flex}
-.view h2{font-size:1.02rem;line-height:1.25;color:var(--blue);margin-bottom:6px}
-.temp{font-size:.78rem;color:var(--gray);margin-bottom:14px}
-.play{width:112px;height:112px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:44px;cursor:pointer;box-shadow:0 10px 24px rgba(63,74,143,.45);display:grid;place-items:center;margin:8px 0 10px}
-.play:active{transform:scale(.97)}
-.hint{font-size:.8rem;color:var(--gray)}
-.vol{width:100%;margin-top:18px;display:flex;gap:8px;align-items:center;font-size:.9rem}
-.vol input{flex:1;accent-color:var(--blue)}
-hr{width:100%;border:0;border-top:1px solid #d7daea;margin:18px 0 12px}
-.wa{display:inline-block;background:#25D366;color:#fff;border-radius:22px;padding:9px 18px;font-size:.85rem;font-weight:600;text-decoration:none}
-.search{width:100%;border:1.5px solid #c9cde3;border-radius:12px;padding:11px 12px;font-size:.9rem;margin:10px 0}
-.card{width:100%;text-align:left;background:var(--soft);border-radius:12px;padding:12px;font-size:.82rem;color:var(--gray)}
-.bottom{background:var(--blue);height:62px;display:flex;flex:none}
-.bottom button{flex:1;background:none;border:0;color:#fff;font-size:.68rem;opacity:.75;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.bottom button b{font-size:18px;font-weight:400}
-.bottom button.on{opacity:1;font-weight:700}
-.drawer{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;z-index:4}
-.drawer.on{display:block}
-.drawer div{position:absolute;right:0;top:0;bottom:0;width:86%;background:#fff;padding:60px 18px 18px;display:flex;flex-direction:column;font-size:.92rem;text-align:left}
-.drawer a{padding:12px 4px;text-decoration:none;color:var(--dark);border-bottom:1px solid #eee}
-.drawer .pv{margin-top:auto;text-align:center;color:#777;font-size:.78rem;border:0}
-.drawer .back{background:var(--blue);color:#fff;border-radius:10px;text-align:center;border:0;padding:12px;margin-top:8px;font-weight:600}
 section.f{padding:72px 0}
 section.f h2{font-size:1.7rem;text-align:center;margin-bottom:8px;color:var(--blue)}
 section.f p.sub{text-align:center;color:var(--gray);margin-bottom:36px}

@@ -7,6 +7,7 @@
 <meta name="description" content="Ouça a Rádio IPDA ao vivo, receba avisos dos programas e encontre igrejas da Deus é Amor pela sua cidade ou bairro.">
 <link rel="icon" href="assets/icone.png">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/phone.css">
 </head>
 <body>
 <header><div class="wrap"><a href="index.html"><img src="assets/logo.png" alt="Deus é Amor"></a><nav><a class="h" href="index.html#recursos" data-i18n="nav_features">Recursos</a><a class="h" href="index.html#privacidade" data-i18n="nav_privacy">Privacidade</a><a href="politica-de-privacidade.html" data-i18n="nav_policy">Política de Privacidade</a></nav></div></header>
@@ -24,37 +25,7 @@
   <div class="stage">
     <div class="phone" aria-label="Prévia interativa do aplicativo">
       <div class="notch"></div>
-      <div class="screen">
-        <div class="appbar"><span class="fb">✎</span><img src="assets/logo.png" alt="Deus é Amor"><button class="menu" id="menuBtn" aria-label="Menu">☰</button></div>
-
-        <div class="view on" id="v-radio">
-          <h2>Rádio IPDA<br>São José do Rio Preto - SP</h2>
-          <div class="temp">Prévia do app · toque no botão para ouvir</div>
-          <button class="play" id="play" aria-label="Tocar">▶</button>
-          <div class="hint" id="hint">Toque para ouvir</div>
-          <div class="vol">🔈<input id="vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volume">🔊</div>
-          <hr>
-          <a class="wa" href="https://wa.me/" onclick="return false">Pedido de oração · WhatsApp</a>
-        </div>
-
-        <div class="view" id="v-addr">
-          <h2>Endereços</h2>
-          <input class="search" id="q" maxlength="60" placeholder="Digite sua cidade ou bairro">
-          <div class="card" id="res">Digite sua cidade ou bairro para encontrar as igrejas.</div>
-        </div>
-
-        <div class="bottom">
-          <button data-v="radio" class="on"><b>◉</b>Rádio</button>
-          <button data-v="addr"><b>⌖</b>Endereços</button>
-        </div>
-
-        <div class="drawer" id="drawer"><div>
-          <a href="#" data-go="radio">Rádio</a>
-          <a href="#" data-go="addr">Endereços</a>
-          <a class="pv" href="politica-de-privacidade.html">Política de Privacidade</a>
-          <button class="back" id="back">← Voltar</button>
-        </div></div>
-      </div>
+      <div class="screen"><div class="app" id="app"></div></div>
     </div>
   </div>
 </div></section>
@@ -127,7 +98,7 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
       </a>
       <div class="fhandle"><a href="https://www.instagram.com/osilvahenrique/" target="_blank" rel="noopener noreferrer">@osilvahenrique</a></div>
-      <div class="fver">v1.0.2</div>
+      <div class="fver">v1.0.3</div>
     </div>
   </div>
 </div>
@@ -146,38 +117,8 @@
   <button type="submit" class="btn green" id="c_send" disabled data-i18n="c_send">Enviar mensagem</button>
   <div class="msg" id="c_note" role="status"></div>
 </form></dialog>
-<script>
-
-(function(){
-  var STREAM='https://24493.live.streamtheworld.com/SP_STUDIOC.mp3';
-  var audio=null,playing=false;
-  var btn=document.getElementById('play'),hint=document.getElementById('hint'),vol=document.getElementById('vol');
-  btn.onclick=function(){
-    if(!audio){audio=new Audio();audio.preload='none';audio.volume=+vol.value;
-      audio.addEventListener('error',function(){playing=false;btn.textContent='▶';hint.textContent='Não foi possível carregar agora'});}
-    if(playing){audio.pause();audio.src='';playing=false;btn.textContent='▶';hint.textContent='Toque para ouvir';return;}
-    audio.src=STREAM;hint.textContent='Conectando…';
-    audio.play().then(function(){playing=true;btn.textContent='❚❚';hint.textContent='Ao vivo'}).catch(function(){hint.textContent='Toque novamente para ouvir'});
-  };
-  vol.oninput=function(){if(audio)audio.volume=+vol.value};
-  function show(v){
-    document.getElementById('v-radio').classList.toggle('on',v==='radio');
-    document.getElementById('v-addr').classList.toggle('on',v==='addr');
-    document.querySelectorAll('.bottom button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
-    document.getElementById('drawer').classList.remove('on');
-  }
-  document.querySelectorAll('.bottom button').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
-  document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();show(a.dataset.go)}});
-  document.getElementById('menuBtn').onclick=function(){document.getElementById('drawer').classList.add('on')};
-  document.getElementById('back').onclick=function(){show('radio')};
-  document.getElementById('drawer').onclick=function(e){if(e.target.id==='drawer')e.target.classList.remove('on')};
-  document.getElementById('q').oninput=function(){
-    var r=document.getElementById('res');
-    r.textContent=this.value.trim()?'No app, os endereços das igrejas dessa região aparecem aqui.':'Digite sua cidade ou bairro para encontrar as igrejas.';
-  };
-})();
-
-</script>
+<script src="assets/phone-data.js"></script>
+<script src="assets/phone.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
