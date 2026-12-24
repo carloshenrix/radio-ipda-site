@@ -71,7 +71,7 @@
          '<button class="mact" id="mCopy">'+I.copy+'<span id="tCopy"></span></button><button class="mact" id="mShare">'+I.share+'<span id="tShare"></span></button></div></div>'+
      '</div>'+
    '</div>'+
-   '<div class="pill" id="pill"><a id="nIg" href="'+IG+'" target="_blank" rel="noopener">'+I.cam+'<span id="tIg"></span></a><button id="nAd">'+I.pin.replace('width="26" height="26" ','')+'<span id="tNa"></span></button><button id="nBi">'+I.book.replace('width="26" height="26" ','')+'<span id="tNb"></span></button><button id="nRa">'+I.pod.replace('width="26" height="26" ','')+'<span id="tNr"></span></button></div>'+
+   '<div class="pill" id="pill"><button id="nRa">'+I.pod.replace('width="26" height="26" ','')+'<span id="tNr"></span></button><button id="nBi">'+I.book.replace('width="26" height="26" ','')+'<span id="tNb"></span></button><a id="nIg" href="'+IG+'" target="_blank" rel="noopener">'+I.cam+'<span id="tIg"></span></a><button id="nAd">'+I.pin.replace('width="26" height="26" ','')+'<span id="tNa"></span></button></div>'+
    '<div class="scrim" id="scrim"></div>'+
    '<div class="drawer" id="drawer"><div class="dh"><button class="x" id="dX" aria-label="Fechar">'+I.close+'</button><div class="row"><img src="assets/icone.png" alt=""><div class="lang"><button id="bLang" aria-label="Idioma"></button><div class="menu" id="lmenu"></div></div></div><div class="wpill">'+I.wsun+'<span>28° São José do Rio Preto</span></div></div>'+
      '<button class="lt" id="mRa">'+I.pod+'<span id="tMr"></span></button><button class="lt" id="mAd">'+I.pin+'<span id="tMa"></span></button><button class="lt" id="mBi">'+I.book+'<span id="tMb"></span></button><div class="dsp"></div>'+
@@ -100,8 +100,8 @@
     set('#tMr',tr('menu_radio')); set('#tMa',tr('menu_addresses')); set('#tMb',tr('menu_bible')); set('#tPriv',tr('privacy')); set('#tBack',tr('back'));
     set('#fTitle',tr('feedback')); set('#fMsg',tr('feedback_msg')); set('#fOpenT',tr('feedback_open')); set('#fClose',tr('close'));
     set('#tCopy',tr('copy')); set('#tShare',tr('share')); set('#tRec',tr('recent')); set('#tAll',tr('all_books')); set('#tFs',tr('font_size'));
-    $('#nRa').className=page==='radio'?'sel':''; $('#nBi').className=page==='bible'?'sel':'';
-    ['Ra','Ad','Bi'].forEach(function(k,i){$('#m'+k).className='lt'+(page===['radio','addr','bible'][i]?' sel':'')});
+    $('#nRa').className=page==='radio'?'sel':''; $('#nBi').className=page==='bible'?'sel':''; $('#nAd').className=page==='addr'?'sel':'';
+    ['Ra','Bi'].forEach(function(k,i){$('#m'+k).className='lt'+(page===['radio','bible'][i]?' sel':'')});
     $('#bLang').innerHTML=flag(lang,28);
     $('#lmenu').innerHTML=[['pt','Português'],['en','English'],['es','Español']].map(function(l){return '<button data-l="'+l[0]+'" class="'+(l[0]===lang?'cur':'')+'">'+flag(l[0],26)+'<span>'+l[1]+'</span></button>'}).join('');
     [].forEach.call(root.querySelectorAll('#lmenu button'),function(b){b.onclick=function(e){e.stopPropagation();lang=b.dataset.l;$('#lmenu').classList.remove('on');render();filter();renderBible(false)}});
@@ -123,7 +123,7 @@
     if(!keep){$('#scrim').classList.remove('on');overlay=null}
   }
   $('#bMenu').onclick=function(){openLayer('#drawer')}; $('#dX').onclick=function(){closeAll()}; $('#scrim').onclick=function(){closeAll()};
-  $('#mRa').onclick=function(){go('radio')}; $('#mAd').onclick=function(){go('addr')}; $('#mBi').onclick=function(){go('bible')};
+  $('#mRa').onclick=function(){go('radio')}; $('#mAd').onclick=function(){closeAll();window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Igreja Pentecostal Deus é Amor'),'_blank','noopener')}; $('#mBi').onclick=function(){go('bible')};
   $('#nRa').onclick=function(){go('radio')}; $('#nAd').onclick=function(){go('addr')}; $('#nBi').onclick=function(){go('bible')};
   $('#dBack').onclick=function(e){e.preventDefault();go('radio')};
   $('#bLang').onclick=function(e){e.stopPropagation();$('#lmenu').classList.toggle('on')};
