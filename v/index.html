@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versículo – IPDA 106.03 SJRP</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icone.png">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#3F4A8F;color:#fff;min-height:100vh;display:grid;place-items:center;text-align:center}
+.box{max-width:420px;padding:32px 24px}
+img{width:96px;height:96px;border-radius:24px;background:#fff}
+h1{font-size:1.5rem;margin:18px 0 6px}
+p{opacity:.9;line-height:1.5}
+a.btn{display:inline-block;margin-top:18px;background:#fff;color:#3F4A8F;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:14px}
+a.sub{display:block;margin-top:14px;color:#fff;opacity:.85}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="../assets/icone.png" alt="IPDA 106.03 SJRP">
+  <h1 id="ref">Bíblia Sagrada</h1>
+  <p id="msg">Abrindo o aplicativo IPDA 106.03 SJRP…</p>
+  <a class="btn" id="store" href="#">Baixar o aplicativo</a>
+  <a class="sub" href="../">Conhecer o aplicativo</a>
+</div>
+<script>
+(function(){
+  var PKG='br.com.ipda.radio_ipda';
+  var PLAY='https://play.google.com/store/apps/details?id='+PKG;
+  var APPSTORE=''; // preencha quando o app estiver na App Store
+  var BOOKS={gn:'Gênesis',ex:'Êxodo',lv:'Levítico',nm:'Números',dt:'Deuteronômio',js:'Josué',jz:'Juízes',rt:'Rute','1sm':'1 Samuel','2sm':'2 Samuel','1rs':'1 Reis','2rs':'2 Reis','1cr':'1 Crônicas','2cr':'2 Crônicas',ed:'Esdras',ne:'Neemias',et:'Ester',job:'Jó',sl:'Salmos',pv:'Provérbios',ec:'Eclesiastes',ct:'Cânticos',is:'Isaías',jr:'Jeremias',lm:'Lamentações',ez:'Ezequiel',dn:'Daniel',os:'Oseias',jl:'Joel',am:'Amós',ob:'Obadias',jn:'Jonas',mq:'Miqueias',na:'Naum',hc:'Habacuque',sf:'Sofonias',ag:'Ageu',zc:'Zacarias',ml:'Malaquias',mt:'Mateus',mc:'Marcos',lc:'Lucas',jo:'João',at:'Atos',rm:'Romanos','1co':'1 Coríntios','2co':'2 Coríntios',gl:'Gálatas',ef:'Efésios',fp:'Filipenses',cl:'Colossenses','1ts':'1 Tessalonicenses','2ts':'2 Tessalonicenses','1tm':'1 Timóteo','2tm':'2 Timóteo',tt:'Tito',fm:'Filemom',hb:'Hebreus',tg:'Tiago','1pe':'1 Pedro','2pe':'2 Pedro','1jo':'1 João','2jo':'2 João','3jo':'3 João',jd:'Judas',ap:'Apocalipse'};
+  var r=(new URLSearchParams(location.search).get('r')||'').toLowerCase();
+  var p=r.split('.'), ref=document.getElementById('ref'), msg=document.getElementById('msg'), store=document.getElementById('store');
+  if(BOOKS[p[0]]&&/^\d+$/.test(p[1]||'')) ref.textContent=BOOKS[p[0]]+' '+p[1]+(p[2]&&/^[\d,\-]+$/.test(p[2])?':'+p[2]:'')+' (BLIVRE)';
+  var ua=navigator.userAgent;
+  if(/Android/i.test(ua)){
+    store.href=PLAY;
+    // Abre o app se estiver instalado; se não, vai para o Google Play.
+    var path=location.host+location.pathname+location.search;
+    location.replace('intent://'+path+'#Intent;scheme=https;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end');
+  }else if(/iPhone|iPad|iPod/i.test(ua)){
+    if(APPSTORE){store.href=APPSTORE;location.replace(APPSTORE);}
+    else{msg.textContent='O aplicativo para iPhone estará disponível em breve.';store.style.display='none';}
+  }else{
+    msg.textContent='Abra este link no seu celular para ler no aplicativo.';
+    store.href=PLAY;store.textContent='Ver no Google Play';
+  }
+})();
+</script>
+</body>
+</html>
