@@ -3,7 +3,9 @@
   var D=window.APP_DATA,lang='pt';
   var STREAM=D.stream;
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLSfQAVie3qZpMJwmjR3iD-Un-m4ApBtLbqbeHZSNKvp49qX-qw/viewform?usp=header';
-  var IG='https://www.instagram.com/ipdaestadualsjriopretosp';
+  var IG=D.ig, FB=D.fb, YT=D.yt;
+  // Curtidas reais (Supabase). Preencha igual ao app para mostrar o total.
+  var SB_URL='https://xyayizvvigqogilwwkmi.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5YXlpenZ2aWdxb2dpbHd3a21pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDE5NTAsImV4cCI6MjExNDA3Nzk1MH0.9plTk9tndYM7YIj_lW6eP_OoqDF5KMltX2PVa5HPMw8';
   var WA='https://wa.me/551732234704';
   var SHARE='https://carloshenrix.github.io/radio-ipda-site/v/';
   var CREDIT='Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 4.0 Brasil.';
@@ -45,6 +47,13 @@
     hist:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>',
     copy:'<svg width="24" height="24" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
     share:'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    yt:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path class="f" d="M10 9v6l5-3z"/></svg>',
+    people:'<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg>',
+    heart:'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.2C1.6 7.4 3.9 4.5 7 4.5c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3.1 0 5.4 2.9 4.2 6.3C19.5 15.4 12 20 12 20z"/></svg>',
+    heartf:'<svg width="30" height="30" viewBox="0 0 24 24"><path class="f" d="M12 20s-7.5-4.6-9.2-9.2C1.6 7.4 3.9 4.5 7 4.5c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3.1 0 5.4 2.9 4.2 6.3C19.5 15.4 12 20 12 20z"/></svg>',
+    more:'<svg width="30" height="30" viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="2"/><circle class="f" cx="12" cy="12" r="2"/><circle class="f" cx="19" cy="12" r="2"/></svg>',
+    fbk:'<svg width="20" height="20" viewBox="0 0 24 24"><path class="f" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>',
+    igk:'<svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="f" cx="17.3" cy="6.7" r="1.1"/></svg>',
     check:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
   function flag(c,s){
@@ -60,7 +69,8 @@
      '<div class="pg radio on" id="pgRadio"><a class="wa" href="'+WA+'" target="_blank" rel="noopener">'+I.wa+'<span id="tPrayer"></span></a>'+
        '<button class="playb" id="play" aria-label="Play"></button><div class="ph-hint" id="hint"></div>'+
        '<div class="volr"><button class="mute" id="mute" aria-label="Mudo">'+I.vdown+'</button><input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">'+I.vup+'</div>'+
-       '<hr class="ph-hr"><div class="ph-title" id="tTitle"></div></div>'+
+       '<hr class="ph-hr"><div class="ph-title" id="tTitle"></div>'+
+       '<div class="votd" id="votd"><div class="vbg"></div><div class="vin"><div class="vl" id="vL"></div><div class="vr" id="vR"></div><div class="vt" id="vT"></div><div class="vact"><button class="vlike" id="vLike"></button><button id="vMore">'+I.more+'<span id="tMore"></span></button></div></div></div></div>'+
      '<div class="pg addr" id="pgAddr"><h2 id="aTitle"></h2><div class="hint" id="aHint"></div>'+
        '<div class="sf">'+I.search+'<input id="q" maxlength="60" autocomplete="off"><span class="go">'+I.go+'</span></div><div id="res"></div></div>'+
      '<div class="pg bible" id="pgBible"><div class="bh"><button class="ib" id="bBooks" aria-label="Livros">'+I.menu+'</button><div class="bn" id="bName"></div><button class="cap" id="bCap"><span id="bCapT"></span>'+I.down+'</button></div>'+
@@ -71,16 +81,21 @@
          '<button class="mact" id="mCopy">'+I.copy+'<span id="tCopy"></span></button><button class="mact" id="mShare">'+I.share+'<span id="tShare"></span></button></div></div>'+
      '</div>'+
    '</div>'+
-   '<div class="pill" id="pill"><button id="nRa">'+I.pod.replace('width="26" height="26" ','')+'<span id="tNr"></span></button><button id="nBi">'+I.book.replace('width="26" height="26" ','')+'<span id="tNb"></span></button><a id="nIg" href="'+IG+'" target="_blank" rel="noopener">'+I.cam+'<span id="tIg"></span></a><button id="nAd">'+I.pin.replace('width="26" height="26" ','')+'<span id="tNa"></span></button></div>'+
+   '<div class="pill" id="pill"><button id="nRa">'+I.pod.replace('width="26" height="26" ','')+'<span id="tNr"></span></button><button id="nBi">'+I.book.replace('width="26" height="26" ','')+'<span id="tNb"></span></button><a id="nIg" href="'+IG+'" target="_blank" rel="noopener">'+I.cam+'<span id="tIg"></span></a><button id="nAd">'+I.pin.replace('width="26" height="26" ','')+'<span id="tNa"></span></button><a id="nYt" href="'+YT+'" target="_blank" rel="noopener">'+I.yt+'<span id="tYt"></span></a></div>'+
    '<div class="scrim" id="scrim"></div>'+
    '<div class="drawer" id="drawer"><div class="dh"><button class="x" id="dX" aria-label="Fechar">'+I.close+'</button><div class="row"><img src="assets/icone.png" alt=""><div class="lang"><button id="bLang" aria-label="Idioma"></button><div class="menu" id="lmenu"></div></div></div><div class="wpill">'+I.wsun+'<span>28° São José do Rio Preto</span></div></div>'+
-     '<button class="lt" id="mRa">'+I.pod+'<span id="tMr"></span></button><button class="lt" id="mAd">'+I.pin+'<span id="tMa"></span></button><button class="lt" id="mBi">'+I.book+'<span id="tMb"></span></button><div class="dsp"></div>'+
+     '<button class="lt" id="mRa">'+I.pod+'<span id="tMr"></span></button><button class="lt" id="mAd">'+I.pin+'<span id="tMa"></span></button><button class="lt" id="mSo">'+I.people+'<span id="tMs"></span><i class="chv">'+I.down+'</i></button><div class="soc" id="soc"><div>'+
+       '<a href="'+FB+'" target="_blank" rel="noopener">'+I.fbk+'Facebook</a><a href="'+IG+'" target="_blank" rel="noopener">'+I.igk+'Instagram</a><a href="'+WA+'" target="_blank" rel="noopener">'+I.wa.replace('width="22" height="22"','width="20" height="20"')+'WhatsApp</a><a href="'+YT+'" target="_blank" rel="noopener">'+I.yt.replace('<svg ','<svg width="20" height="20" ')+'YouTube</a></div></div>'+
+     '<button class="lt" id="mBi">'+I.book+'<span id="tMb"></span></button><div class="dsp"></div>'+
      '<a class="dpriv" id="tPriv" href="politica-de-privacidade.html"></a><a class="dback" id="dBack" href="#">'+I.back+'<span id="tBack"></span></a></div>'+
    '<div class="books" id="books"><button class="x" id="bkX" aria-label="Fechar">'+I.close+'</button><div class="tt"><b id="bkT"></b><button class="dots" id="bkDots" aria-label="Mais">'+I.dots+'</button></div>'+
      '<div class="bm" id="bkMenu"><button data-r="1">'+I.hist+'<span id="tRec"></span></button><button data-r="0">'+I.book+'<span id="tAll"></span></button></div><div class="blist" id="blist"></div></div>'+
    '<div class="sheet" id="shCh"><div class="hd"></div><h5 id="chT"></h5><div class="cgrid" id="cgrid"></div></div>'+
    '<div class="sheet" id="shAp"><div class="hd"></div><div class="frow"><b id="tFs"></b><button class="rb" id="fMinus" style="font-size:16px">A-</button><div class="fv" id="fVal"></div><button class="rb" id="fPlus" style="font-size:20px">A+</button></div><div class="trow" id="trow"></div></div>'+
    '<div class="dlg2" id="dlg"><div class="dbox"><div style="color:#3F4A8F;display:grid;place-items:center">'+I.fb+'</div><h4 id="fTitle"></h4><p id="fMsg"></p><a class="ob" href="'+FORM+'" target="_blank" rel="noopener">'+I.open+'<span id="fOpenT"></span></a><button class="cl" id="fClose"></button></div></div>'+
+   '<div class="vfull" id="vfull"><div class="vbg"></div><div class="vtop"><button class="vc" id="vfBack" aria-label="Voltar">'+I.chevl.replace('width="22" height="22"','width="26" height="26"')+'</button><button class="vc" id="vfMore" aria-label="Mais">'+I.more.replace('width="30" height="30"','width="26" height="26"')+'</button></div>'+
+     '<div class="vfin"><div class="vl" id="vfL"></div><div class="vr" id="vfR"></div><div class="vt" id="vfT"></div></div><div class="vfact"><button class="vlike" id="vfLike"></button></div>'+
+     '<div class="vmenu" id="vMenu"><button id="vRead">'+I.book+'<span id="tRead"></span></button></div></div>'+
    '<div class="toast" id="toast"></div>';
 
   // ----- escala da tela à moldura -----
@@ -100,13 +115,15 @@
     set('#tMr',tr('menu_radio')); set('#tMa',tr('menu_addresses')); set('#tMb',tr('menu_bible')); set('#tPriv',tr('privacy')); set('#tBack',tr('back'));
     set('#fTitle',tr('feedback')); set('#fMsg',tr('feedback_msg')); set('#fOpenT',tr('feedback_open')); set('#fClose',tr('close'));
     set('#tCopy',tr('copy')); set('#tShare',tr('share')); set('#tRec',tr('recent')); set('#tAll',tr('all_books')); set('#tFs',tr('font_size'));
-    $('#nRa').className=page==='radio'?'sel':''; $('#nBi').className=page==='bible'?'sel':''; $('#nAd').className=page==='addr'?'sel':'';
+    $('#nRa').className=page==='radio'?'sel':''; $('#nBi').className=page==='bible'?'sel':''; $('#nAd').className=page==='addr'?'sel':''; $('#nYt').className='';
     ['Ra','Bi'].forEach(function(k,i){$('#m'+k).className='lt'+(page===['radio','bible'][i]?' sel':'')});
     $('#bLang').innerHTML=flag(lang,28);
     $('#lmenu').innerHTML=[['pt','Português'],['en','English'],['es','Español']].map(function(l){return '<button data-l="'+l[0]+'" class="'+(l[0]===lang?'cur':'')+'">'+flag(l[0],26)+'<span>'+l[1]+'</span></button>'}).join('');
     [].forEach.call(root.querySelectorAll('#lmenu button'),function(b){b.onclick=function(e){e.stopPropagation();lang=b.dataset.l;$('#lmenu').classList.remove('on');render();filter();renderBible(false)}});
     $('#bDark').innerHTML=root.classList.contains('dark')?I.sun:I.moon;
     $('#play').innerHTML=playing?I.pause:I.play;
+    set('#tYt',tr('youtube')); set('#tMs',tr('social')); set('#tMore',tr('more')); set('#tRead',tr('read_chapter'));
+    renderVotd();
   }
   function go(p){
     page=p; closeAll();
@@ -124,6 +141,7 @@
   }
   $('#bMenu').onclick=function(){openLayer('#drawer')}; $('#dX').onclick=function(){closeAll()}; $('#scrim').onclick=function(){closeAll()};
   $('#mRa').onclick=function(){go('radio')}; $('#mAd').onclick=function(){closeAll();window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Igreja Pentecostal Deus é Amor'),'_blank','noopener')}; $('#mBi').onclick=function(){go('bible')};
+  $('#mSo').onclick=function(){$('#mSo').classList.toggle('open');$('#soc').classList.toggle('open')};
   $('#nRa').onclick=function(){go('radio')}; $('#nAd').onclick=function(){go('addr')}; $('#nBi').onclick=function(){go('bible')};
   $('#dBack').onclick=function(e){e.preventDefault();go('radio')};
   $('#bLang').onclick=function(e){e.stopPropagation();$('#lmenu').classList.toggle('on')};
@@ -270,5 +288,30 @@
   function setFont(v){font=Math.max(14,Math.min(36,v));store('font',font);$('#bs').style.setProperty('--fs',font+'px');set('#fVal',font);vib()}
   $('#fMinus').onclick=function(){setFont(font-2)}; $('#fPlus').onclick=function(){setFont(font+2)};
 
-  render();
+  // ----- Versículo do Dia -----
+  var V=null,likes=null;
+  function today(){var d=new Date();return {key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),n:Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}}
+  function fmt(n){function one(v){var s=v.toFixed(1).replace('.',',');return s.slice(-2)===',0'?s.slice(0,-2):s}if(n>=1e6)return one(n/1e6)+' mi';if(n>=1e4)return one(n/1e3)+' mil';return ''+n}
+  function liked(){return !!store('liked_'+today().key)}
+  function likeHtml(){var l=liked(),n=likes===null?(l?1:0):likes+(l&&!SB_URL?0:0);return (l?'<span class="on">'+I.heartf+'</span>':I.heart)+'<span>'+fmt(n)+'</span>'}
+  function renderVotd(){
+    var t=today(),r=D.votd[(t.n*7919)%D.votd.length];V={b:r[0],c:r[1],v:r[2],text:r[3],key:t.key};
+    var ref=BOOKS[V.b][1]+' '+V.c+':'+V.v+' BLIVRE';
+    ['#vL','#vfL'].forEach(function(s){set(s,tr('votd'))});['#vR','#vfR'].forEach(function(s){set(s,ref)});['#vT','#vfT'].forEach(function(s){set(s,V.text)});
+    $('#vLike').innerHTML=likeHtml();$('#vfLike').innerHTML=likeHtml();
+  }
+  function loadLikes(){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/rpc/verse_like_count',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({d:today().key})}).then(function(r){return r.json()}).then(function(n){likes=+n||0;renderVotd()}).catch(function(){})}
+  function toggleLike(e){e.stopPropagation();vib();var l=!liked();store('liked_'+today().key,l);if(likes!==null)likes=Math.max(0,likes+(l?1:-1));renderVotd()}
+  $('#vLike').onclick=toggleLike;$('#vfLike').onclick=toggleLike;
+  function openFull(){$('#vfull').classList.add('on')}
+  $('#votd').onclick=openFull;$('#vMore').onclick=function(e){e.stopPropagation();openFull()};
+  $('#vfBack').onclick=function(){$('#vMenu').classList.remove('on');$('#vfull').classList.remove('on')};
+  $('#vfMore').onclick=function(e){e.stopPropagation();$('#vMenu').classList.toggle('on')};
+  $('#vfull').addEventListener('click',function(e){if(!e.target.closest('#vMenu,#vfMore'))$('#vMenu').classList.remove('on')});
+  $('#vRead').onclick=function(){$('#vMenu').classList.remove('on');$('#vfull').classList.remove('on');go('bible');
+    (function wait(){if(bible){openChapter(V.b,V.c,V.v)}else setTimeout(wait,150)})()};
+  // troca à meia-noite
+  (function mid(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,0,0,2);setTimeout(function(){renderVotd();loadLikes();mid()},n-d)})();
+
+  render(); loadLikes();
 })();

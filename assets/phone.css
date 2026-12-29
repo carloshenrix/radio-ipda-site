@@ -59,7 +59,8 @@
 .pill a,.pill button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#fff;min-width:0}
 .pill svg{width:calc(28px - 6px*var(--c));height:calc(28px - 6px*var(--c))}
 .pill span{opacity:clamp(0,calc(1 - 2*var(--c)),1);max-height:calc(16px - 16px*var(--c));overflow:hidden;white-space:nowrap}
-.pill .sel{font-weight:700}
+.pill a,.pill button{margin:calc(6px - 2px*var(--c)) 2px;border-radius:40px;border:1px solid transparent;transition:background .32s var(--ease),border-color .32s var(--ease)}
+.pill .sel{font-weight:700;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
 .app.small .ph-bar>*,.app.small .pill>*{pointer-events:none}
 /* menu lateral */
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);pointer-events:none;transition:background .42s var(--ease),backdrop-filter .42s var(--ease),-webkit-backdrop-filter .42s var(--ease);z-index:20}
@@ -171,3 +172,38 @@
 .toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,20px);background:#323232;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s,transform .35s var(--back);z-index:50;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.app *{transition:none!important;animation:none!important}}
+
+/* menu Social */
+.lt .chv{margin-left:auto;font-style:normal;transition:transform .32s var(--ease);opacity:.7}
+.lt.open .chv{transform:rotate(180deg)}
+.soc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+.soc.open{grid-template-rows:1fr}
+.soc>div{overflow:hidden}
+.soc a{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px 0 34px;font-size:15px;color:var(--fg)}
+.soc a svg{color:#3F4A8F}
+/* Versículo do Dia */
+.vbg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.12) 45%,rgba(0,0,0,.55)),
+  radial-gradient(120% 70% at 20% 110%,#1E2733 40%,transparent 41%),radial-gradient(110% 60% at 85% 105%,#2C3848 45%,transparent 46%),
+  radial-gradient(130% 55% at 40% 95%,#3E4C60 45%,transparent 46%),linear-gradient(180deg,#2E3A55,#4F5F78 55%,#6E7A86)}
+.votd{position:relative;margin-top:28px;border-radius:24px;overflow:hidden;text-align:left;color:#fff;cursor:pointer;transition:transform .3s var(--back)}
+.votd:active{transform:scale(.98)}
+.vin{position:relative;padding:20px 22px 10px}
+.vl{font-size:13px}.vr{font-size:17px;font-weight:700;margin-top:4px}
+.vt{font-family:"CrimsonText",Georgia,serif;font-size:25px;line-height:1.3;margin-top:18px}
+.vact{display:flex;margin-top:14px}
+.vact button,.vfact button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:15px;padding:6px 0}
+.vlike .on{color:#FF5A6E;animation:beat .45s var(--back)}
+@keyframes beat{from{transform:scale(.4)}to{transform:none}}
+.vfull{position:absolute;inset:0;z-index:45;color:#fff;transform:translateY(100%);opacity:0;visibility:hidden;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s,visibility .9s;display:flex;flex-direction:column}
+.vfull.on{transform:none;opacity:1;visibility:visible}
+.vfull .vtop{position:relative;display:flex;justify-content:space-between;padding:46px 16px 0}
+.vc{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.7)!important;color:#222!important;display:grid;place-items:center}
+.vfin{position:relative;margin:auto 0;padding:0 38px 40px}
+.vfin .vl{font-size:15px}.vfin .vr{font-size:19px}.vfin .vt{font-size:34px}
+.vfin>*{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1)}
+.vfull.on .vfin>*{opacity:1;transform:none}
+.vfull.on .vfin .vl{transition-delay:.35s}.vfull.on .vfin .vr{transition-delay:.45s}.vfull.on .vfin .vt{transition-delay:.55s}
+.vfact{position:relative;display:flex;width:33%;padding:0 0 40px 16px}
+.vmenu{position:absolute;left:16px;right:16px;bottom:20px;background:#E9E9EB;border-radius:36px;transform:translateY(140%);transition:transform .42s var(--ease)}
+.vmenu.on{transform:none}
+.vmenu button{display:flex;align-items:center;gap:18px;width:100%;padding:24px 28px;font-size:19px;color:#111}
