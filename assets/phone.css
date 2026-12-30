@@ -36,7 +36,7 @@
 .volr .mute{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--fg)}
 .volr .mute:hover{background:rgba(127,127,127,.15)}
 .ph-hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-.ph-title{font-size:30px;font-weight:700;white-space:pre-line;line-height:1.25}
+.ph-title{font-size:21px;font-weight:700;white-space:pre-line;line-height:1.25}
 .pg.addr{padding:20px}
 .pg.addr h2{font-size:30px;font-weight:700;margin:0;color:var(--fg)}
 .pg.addr .hint{font-size:14px;color:var(--hint);margin:4px 0 16px}
@@ -207,3 +207,4 @@
 .vmenu{position:absolute;left:16px;right:16px;bottom:20px;background:#E9E9EB;border-radius:36px;transform:translateY(140%);transition:transform .42s var(--ease)}
 .vmenu.on{transform:none}
 .vmenu button{display:flex;align-items:center;gap:18px;width:100%;padding:24px 28px;font-size:19px;color:#111}
+.subh{padding:8px 16px 2px 34px;font-size:12px;font-weight:600;color:var(--hint)}

@@ -4,6 +4,8 @@
   var STREAM=D.stream;
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLSfQAVie3qZpMJwmjR3iD-Un-m4ApBtLbqbeHZSNKvp49qX-qw/viewform?usp=header';
   var IG=D.ig, FB=D.fb, YT=D.yt;
+  var CONTACT_FORM='https://docs.google.com/forms/d/1ASD5zzyaeIgOdpj-rS6cogIuyidanq7yrCQJiiReK-U/viewform';
+  var CFO_WA=WA+'?text='+encodeURIComponent('Olá! Gostaria de mais informações sobre o curso do CFO.');
   // Curtidas reais (Supabase). Preencha igual ao app para mostrar o total.
   var SB_URL='https://xyayizvvigqogilwwkmi.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5YXlpenZ2aWdxb2dpbHd3a21pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MDE5NTAsImV4cCI6MjExNDA3Nzk1MH0.9plTk9tndYM7YIj_lW6eP_OoqDF5KMltX2PVa5HPMw8';
   var WA='https://wa.me/551732234704';
@@ -33,6 +35,8 @@
     pin:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 21s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
     pinf:'<svg width="30" height="30" viewBox="0 0 24 24"><path class="f" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
     pod:'<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="11" r="2"/><path d="M12 13v7M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.8 5a8.5 8.5 0 0 0 0 12M18.2 5a8.5 8.5 0 0 1 0 12"/></svg>',
+    radio:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 9h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M16 4L7 8"/><circle cx="8" cy="15" r="2.5"/><path d="M16 13h2"/></svg>',
+    forum:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 4h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8l-4 3V5a1 1 0 0 1 1-1z"/><path d="M8 16v1a1 1 0 0 0 1 1h8l3 2V10a1 1 0 0 0-1-1h-2"/></svg>',
     book:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 10.5h7"/></svg>',
     search:'<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>',
     go:'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
@@ -64,7 +68,7 @@
   }
   root.innerHTML=
    '<div class="ph-status"></div>'+
-   '<div class="ph-bar" id="bar"><button class="ib" id="bFb" aria-label="Feedback">'+I.fb+'</button><img src="assets/logo.png" alt="Deus é Amor"><div class="right"><button class="ib" id="bDark" aria-label="Modo escuro"></button><button class="ib" id="bMenu" aria-label="Menu">'+I.menu+'</button></div></div>'+
+   '<div class="ph-bar" id="bar"><button class="ib" id="bFb" aria-label="Feedback">'+I.fb+'</button><img src="assets/logo.png" alt="Deus é Amor"><div class="right"><button class="ib" id="bDark" aria-label="Modo escuro"></button></div></div>'+
    '<div class="ph-body">'+
      '<div class="pg radio on" id="pgRadio"><a class="wa" href="'+WA+'" target="_blank" rel="noopener">'+I.wa+'<span id="tPrayer"></span></a>'+
        '<button class="playb" id="play" aria-label="Play"></button><div class="ph-hint" id="hint"></div>'+
@@ -81,12 +85,19 @@
          '<button class="mact" id="mCopy">'+I.copy+'<span id="tCopy"></span></button><button class="mact" id="mShare">'+I.share+'<span id="tShare"></span></button></div></div>'+
      '</div>'+
    '</div>'+
-   '<div class="pill" id="pill"><button id="nRa">'+I.pod.replace('width="26" height="26" ','')+'<span id="tNr"></span></button><button id="nBi">'+I.book.replace('width="26" height="26" ','')+'<span id="tNb"></span></button><a id="nIg" href="'+IG+'" target="_blank" rel="noopener">'+I.cam+'<span id="tIg"></span></a><button id="nAd">'+I.pin.replace('width="26" height="26" ','')+'<span id="tNa"></span></button><a id="nYt" href="'+YT+'" target="_blank" rel="noopener">'+I.yt+'<span id="tYt"></span></a></div>'+
+   '<div class="pill" id="pill"><button id="nRa">'+I.radio.replace('width="26" height="26" ','')+'<span id="tNr"></span></button><button id="nBi">'+I.book.replace('width="26" height="26" ','')+'<span id="tNb"></span></button><button id="nSo">'+I.forum.replace('width="26" height="26" ','')+'<span id="tNs"></span></button><button id="nAd">'+I.pin.replace('width="26" height="26" ','')+'<span id="tNa"></span></button><button id="nMe">'+I.menu.replace('width="28" height="28" ','')+'<span id="tNm"></span></button></div>'+
    '<div class="scrim" id="scrim"></div>'+
    '<div class="drawer" id="drawer"><div class="dh"><button class="x" id="dX" aria-label="Fechar">'+I.close+'</button><div class="row"><img src="assets/icone.png" alt=""><div class="lang"><button id="bLang" aria-label="Idioma"></button><div class="menu" id="lmenu"></div></div></div><div class="wpill">'+I.wsun+'<span>28° São José do Rio Preto</span></div></div>'+
-     '<button class="lt" id="mRa">'+I.pod+'<span id="tMr"></span></button><button class="lt" id="mAd">'+I.pin+'<span id="tMa"></span></button><button class="lt" id="mSo">'+I.people+'<span id="tMs"></span><i class="chv">'+I.down+'</i></button><div class="soc" id="soc"><div>'+
-       '<a href="'+FB+'" target="_blank" rel="noopener">'+I.fbk+'Facebook</a><a href="'+IG+'" target="_blank" rel="noopener">'+I.igk+'Instagram</a><a href="'+WA+'" target="_blank" rel="noopener">'+I.wa.replace('width="22" height="22"','width="20" height="20"')+'WhatsApp</a><a href="'+YT+'" target="_blank" rel="noopener">'+I.yt.replace('<svg ','<svg width="20" height="20" ')+'YouTube</a></div></div>'+
-     '<button class="lt" id="mBi">'+I.book+'<span id="tMb"></span></button><div class="dsp"></div>'+
+     '<button class="lt" id="mRa"><span id="tMr"></span></button>'+
+     '<button class="lt" id="mIp"><span id="tMip"></span><i class="chv">'+I.down+'</i></button>'+
+     '<div class="soc" id="ipdasoc"><div><div class="subh" id="tCultos"></div><a href="#" id="cfoLink">CFO</a></div></div>'+
+     '<button class="lt" id="mAd"><span id="tMa"></span></button>'+
+     '<button class="lt" id="mSo"><span id="tMs"></span><i class="chv">'+I.down+'</i></button>'+
+     '<div class="soc" id="soc"><div><a href="'+FB+'" target="_blank" rel="noopener">Facebook</a><a href="'+IG+'" target="_blank" rel="noopener">Instagram</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="'+YT+'" target="_blank" rel="noopener">YouTube</a></div></div>'+
+     '<button class="lt" id="mCo"><span id="tMco"></span><i class="chv">'+I.down+'</i></button>'+
+     '<div class="soc" id="cosoc"><div><a href="#" id="contactLink"><span id="tTalk"></span></a></div></div>'+
+     '<button class="lt" id="mBi"><span id="tMb"></span></button>'+
+     '<button class="lt" id="mAb"><span id="tMab"></span></button><div class="dsp"></div>'+
      '<a class="dpriv" id="tPriv" href="politica-de-privacidade.html"></a><a class="dback" id="dBack" href="#">'+I.back+'<span id="tBack"></span></a></div>'+
    '<div class="books" id="books"><button class="x" id="bkX" aria-label="Fechar">'+I.close+'</button><div class="tt"><b id="bkT"></b><button class="dots" id="bkDots" aria-label="Mais">'+I.dots+'</button></div>'+
      '<div class="bm" id="bkMenu"><button data-r="1">'+I.hist+'<span id="tRec"></span></button><button data-r="0">'+I.book+'<span id="tAll"></span></button></div><div class="blist" id="blist"></div></div>'+
@@ -111,18 +122,18 @@
   function render(){
     set('#tPrayer',tr('prayer')); set('#tTitle',tr('radio_title')); $('#hint').textContent=playing?tr('tap_pause'):tr('tap_listen');
     set('#aTitle',tr('addresses_title')); set('#aHint',tr('addresses_hint')); $('#q').placeholder=tr('search_hint');
-    set('#tIg',tr('instagram')); set('#tNa',tr('nav_addresses')); set('#tNb',tr('nav_bible')); set('#tNr',tr('nav_radio'));
-    set('#tMr',tr('menu_radio')); set('#tMa',tr('menu_addresses')); set('#tMb',tr('menu_bible')); set('#tPriv',tr('privacy')); set('#tBack',tr('back'));
+    set('#tNr',tr('nav_radio')); set('#tNb',tr('nav_bible')); set('#tNs',tr('social')); set('#tNa',tr('nav_addresses')); set('#tNm',tr('nav_menu'));
+    set('#tMr',tr('menu_radio')); set('#tMip',tr('ipda_rp')); set('#tCultos',tr('services')); set('#tMa',tr('menu_addresses')); set('#tMco',tr('contact')); set('#tTalk',tr('talk_to_us')); set('#tMb',tr('menu_bible')); set('#tMab',tr('about')); set('#tPriv',tr('privacy')); set('#tBack',tr('back'));
     set('#fTitle',tr('feedback')); set('#fMsg',tr('feedback_msg')); set('#fOpenT',tr('feedback_open')); set('#fClose',tr('close'));
     set('#tCopy',tr('copy')); set('#tShare',tr('share')); set('#tRec',tr('recent')); set('#tAll',tr('all_books')); set('#tFs',tr('font_size'));
-    $('#nRa').className=page==='radio'?'sel':''; $('#nBi').className=page==='bible'?'sel':''; $('#nAd').className=page==='addr'?'sel':''; $('#nYt').className='';
+    $('#nRa').className=page==='radio'?'sel':''; $('#nBi').className=page==='bible'?'sel':''; $('#nAd').className=page==='addr'?'sel':'';
     ['Ra','Bi'].forEach(function(k,i){$('#m'+k).className='lt'+(page===['radio','bible'][i]?' sel':'')});
     $('#bLang').innerHTML=flag(lang,28);
     $('#lmenu').innerHTML=[['pt','Português'],['en','English'],['es','Español']].map(function(l){return '<button data-l="'+l[0]+'" class="'+(l[0]===lang?'cur':'')+'">'+flag(l[0],26)+'<span>'+l[1]+'</span></button>'}).join('');
     [].forEach.call(root.querySelectorAll('#lmenu button'),function(b){b.onclick=function(e){e.stopPropagation();lang=b.dataset.l;$('#lmenu').classList.remove('on');render();filter();renderBible(false)}});
     $('#bDark').innerHTML=root.classList.contains('dark')?I.sun:I.moon;
     $('#play').innerHTML=playing?I.pause:I.play;
-    set('#tYt',tr('youtube')); set('#tMs',tr('social')); set('#tMore',tr('more')); set('#tRead',tr('read_chapter'));
+    set('#tMs',tr('social')); set('#tMore',tr('more')); set('#tRead',tr('read_chapter'));
     renderVotd();
   }
   function go(p){
@@ -139,10 +150,16 @@
     $('#lmenu').classList.remove('on');$('#bkMenu').classList.remove('on');
     if(!keep){$('#scrim').classList.remove('on');overlay=null}
   }
-  $('#bMenu').onclick=function(){openLayer('#drawer')}; $('#dX').onclick=function(){closeAll()}; $('#scrim').onclick=function(){closeAll()};
+  $('#dX').onclick=function(){closeAll()}; $('#scrim').onclick=function(){closeAll()};
   $('#mRa').onclick=function(){go('radio')}; $('#mAd').onclick=function(){closeAll();window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Igreja Pentecostal Deus é Amor'),'_blank','noopener')}; $('#mBi').onclick=function(){go('bible')};
-  $('#mSo').onclick=function(){$('#mSo').classList.toggle('open');$('#soc').classList.toggle('open')};
+  function expander(btn,panel){$(btn).onclick=function(){$(btn).classList.toggle('open');$(panel).classList.toggle('open')}}
+  expander('#mSo','#soc'); expander('#mIp','#ipdasoc'); expander('#mCo','#cosoc');
+  $('#cfoLink').onclick=function(e){e.preventDefault();window.open(CFO_WA,'_blank','noopener')};
+  $('#contactLink').onclick=function(e){e.preventDefault();window.open(CONTACT_FORM,'_blank','noopener')};
+  $('#mAb').onclick=function(){closeAll()};
   $('#nRa').onclick=function(){go('radio')}; $('#nAd').onclick=function(){go('addr')}; $('#nBi').onclick=function(){go('bible')};
+  $('#nSo').onclick=function(){openLayer('#drawer');$('#mSo').classList.add('open');$('#soc').classList.add('open')};
+  $('#nMe').onclick=function(){openLayer('#drawer')};
   $('#dBack').onclick=function(e){e.preventDefault();go('radio')};
   $('#bLang').onclick=function(e){e.stopPropagation();$('#lmenu').classList.toggle('on')};
   $('#bDark').onclick=function(){root.classList.toggle('dark');render();applyTheme()};
@@ -290,7 +307,7 @@
 
   // ----- Versículo do Dia -----
   var V=null,likes=null;
-  function today(){var d=new Date();return {key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),n:Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}}
+  function today(){var d=new Date();if(d.getHours()<7)d.setDate(d.getDate()-1);return {key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),n:Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}}
   function fmt(n){function one(v){var s=v.toFixed(1).replace('.',',');return s.slice(-2)===',0'?s.slice(0,-2):s}if(n>=1e6)return one(n/1e6)+' mi';if(n>=1e4)return one(n/1e3)+' mil';return ''+n}
   function liked(){return !!store('liked_'+today().key)}
   function likeHtml(){var l=liked(),n=likes===null?(l?1:0):likes+(l&&!SB_URL?0:0);return (l?'<span class="on">'+I.heartf+'</span>':I.heart)+'<span>'+fmt(n)+'</span>'}
@@ -310,8 +327,8 @@
   $('#vfull').addEventListener('click',function(e){if(!e.target.closest('#vMenu,#vfMore'))$('#vMenu').classList.remove('on')});
   $('#vRead').onclick=function(){$('#vMenu').classList.remove('on');$('#vfull').classList.remove('on');go('bible');
     (function wait(){if(bible){openChapter(V.b,V.c,V.v)}else setTimeout(wait,150)})()};
-  // troca à meia-noite
-  (function mid(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,0,0,2);setTimeout(function(){renderVotd();loadLikes();mid()},n-d)})();
+  // troca às 7h, igual ao app
+  (function mid(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(d.getHours()<7?0:1),7,0,2);setTimeout(function(){renderVotd();loadLikes();mid()},n-d)})();
 
   render(); loadLikes();
 })();

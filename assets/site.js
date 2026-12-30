@@ -81,4 +81,16 @@
     window.location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('[Site IPDA] '+sub)+'&body='+encodeURIComponent(body);
     show('ok','m_ok');
   };
+
+  // Revela os blocos ao rolar para baixo; depois de aparecer, ficam visíveis.
+  (function(){
+    var els=[].slice.call(document.querySelectorAll('.reveal'));
+    if(!els.length) return;
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.15, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+
 })();
