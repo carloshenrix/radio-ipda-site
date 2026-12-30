@@ -90,7 +90,7 @@
    '<div class="drawer" id="drawer"><div class="dh"><button class="x" id="dX" aria-label="Fechar">'+I.close+'</button><div class="row"><img src="assets/icone.png" alt=""><div class="lang"><button id="bLang" aria-label="Idioma"></button><div class="menu" id="lmenu"></div></div></div><div class="wpill">'+I.wsun+'<span>28° São José do Rio Preto</span></div></div>'+
      '<button class="lt" id="mRa"><span id="tMr"></span></button>'+
      '<button class="lt" id="mIp"><span id="tMip"></span><i class="chv">'+I.down+'</i></button>'+
-     '<div class="soc" id="ipdasoc"><div><div class="subh" id="tCultos"></div><a href="#" id="cfoLink">CFO</a></div></div>'+
+     '<div class="soc" id="ipdasoc"><div><a href="#" id="cultosLink"><span id="tCultos"></span></a><a href="#" id="cfoLink">CFO</a></div></div>'+
      '<button class="lt" id="mAd"><span id="tMa"></span></button>'+
      '<button class="lt" id="mSo"><span id="tMs"></span><i class="chv">'+I.down+'</i></button>'+
      '<div class="soc" id="soc"><div><a href="'+FB+'" target="_blank" rel="noopener">Facebook</a><a href="'+IG+'" target="_blank" rel="noopener">Instagram</a><a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="'+YT+'" target="_blank" rel="noopener">YouTube</a></div></div>'+
@@ -154,6 +154,7 @@
   $('#mRa').onclick=function(){go('radio')}; $('#mAd').onclick=function(){closeAll();window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Igreja Pentecostal Deus é Amor'),'_blank','noopener')}; $('#mBi').onclick=function(){go('bible')};
   function expander(btn,panel){$(btn).onclick=function(){$(btn).classList.toggle('open');$(panel).classList.toggle('open')}}
   expander('#mSo','#soc'); expander('#mIp','#ipdasoc'); expander('#mCo','#cosoc');
+  $('#cultosLink').onclick=function(e){e.preventDefault();closeAll();toast(tr('coming_soon'))};
   $('#cfoLink').onclick=function(e){e.preventDefault();window.open(CFO_WA,'_blank','noopener')};
   $('#contactLink').onclick=function(e){e.preventDefault();window.open(CONTACT_FORM,'_blank','noopener')};
   $('#mAb').onclick=function(){closeAll()};
